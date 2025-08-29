@@ -19,4 +19,8 @@ export class SanctionedEntitiesService {
     const url = this.apiUrl + this.path;
     return this.http.get<SanctionedEntity[]>(url);
   }
+
+  public addSanctionedEntity(payload: Omit<SanctionedEntity, 'id'>): Observable<SanctionedEntity> {
+    return this.http.post<SanctionedEntity>(this.apiUrl + this.path, payload);
+  }
 }

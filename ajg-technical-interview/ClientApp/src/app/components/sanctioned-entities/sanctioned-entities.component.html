@@ -1,4 +1,34 @@
 <h1 id="tableLabel">Sanctioned Entities</h1>
+<!-- src/app/sanctioned-entities/sanctioned-entity-form.component.html -->
+<form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="form-group">
+        <label for="name">Name</label>
+        <input id="name" class="form-control" formControlName="name" />
+        <small class="text-danger" *ngIf="form.controls.name.touched && form.controls.name.invalid">
+            Name is required
+        </small>
+    </div>
+
+    <div class="form-group">
+        <label for="domicile">Domicile</label>
+        <input id="domicile" class="form-control" formControlName="domicile" />
+        <small class="text-danger" *ngIf="form.controls.domicile.touched && form.controls.domicile.invalid">
+            Domicile is required
+        </small>
+    </div>
+
+    <div class="custom-control custom-switch mb-3">
+        <input type="checkbox" class="custom-control-input" id="accepted" formControlName="accepted" />
+        <label class="custom-control-label" for="accepted">Accepted</label>
+    </div>
+
+    <div *ngIf="serverError" class="alert alert-danger py-2">{{ serverError }}</div>
+
+    <button class="btn btn-primary" type="submit" [disabled]="form.invalid">
+        Add Entity
+    </button>
+</form>
+
 
 <p *ngIf="!entities"><em>Loading...</em></p>
 
