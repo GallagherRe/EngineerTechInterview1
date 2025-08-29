@@ -1,21 +1,88 @@
-<h1 id="tableLabel">Sanctioned Entities</h1>
+<div class="container mt-4">
+  <h1 id="tableLabel">Sanctioned Entities</h1>
 
-<p *ngIf="!entities"><em>Loading...</em></p>
+  <!-- async pipe handles subscription -->
+  <ng-container *ngIf="entities$ | async as entities; else loading">
+    <table class="table table-striped" aria-labelledby="tableLabel">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Domicile</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let entity of entities; trackBy: trackByEntityId">
+          <td>{{ entity.name }}</td>
+          <td>{{ entity.domicile }}</td>
+          <td
+            [class.text-success]="entity.accepted"
+            [class.text-danger]="!entity.accepted"
+          >
+            {{ entity.accepted ? "Accepted" : "Rejected" }}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </ng-container>
 
-<table class='table table-striped' aria-labelledby="tableLabel" *ngIf="entities">
-    <thead>
-    <tr>
-        <th>Name</th>
-        <th>Domicile</th>
-        <th>Status</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr *ngFor="let entity of entities">
-        <td>{{ entity.name }}</td>
-        <td>{{ entity.domicile }}</td>
-        <td *ngIf="entity.accepted" class="text-success">Accepted</td>
-        <td *ngIf="!entity.accepted" class="text-danger">Rejected</td>
-    </tr>
-    </tbody>
-</table>
+  <ng-template #loading>
+    <p><em>Loading...</em></p>
+  </ng-template>
+
+  <!-- Add Entity Form -->
+  <div class="card p-4 shadow-sm">
+    <h4>Add Sanctioned Entity</h4>
+
+    <form [formGroup]="entityForm" (ngSubmit)="onSubmit()">
+      <div class="mb-3">
+        <label class="form-label">Entity Name</label>
+        <input type="text" class="form-control" formControlName="name" />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Domicile</label>
+        <input type="text" class="form-control" formControlName="domicile" />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Status</label><br />
+        <div class="form-check form-check-inline">
+          <input
+            class="form-check-input"
+            type="radio"
+            formControlName="accepted"
+            [value]="true"
+            id="statusAccepted"
+          />
+          <label class="form-check-label" for="statusAccepted">Accepted</label>
+        </div>
+        <div class="form-check form-check-inline">
+          <input
+            class="form-check-input"
+            type="radio"
+            formControlName="accepted"
+            [value]="false"
+            id="statusRejected"
+          />
+          <label class="form-check-label" for="statusRejected">Rejected</label>
+        </div>
+      </div>
+
+      <button
+        class="btn btn-primary"
+        type="submit"
+        [disabled]="entityForm.invalid"
+      >
+        Add Entity
+      </button>
+    </form>
+
+    <div *ngIf="errorMessage" class="alert alert-danger mt-3">
+      {{ errorMessage }}
+    </div>
+    <div *ngIf="successMessage" class="alert alert-success mt-3">
+      {{ successMessage }}
+    </div>
+  </div>
+</div>

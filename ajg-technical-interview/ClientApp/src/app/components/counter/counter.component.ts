@@ -1,13 +1,18 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from "@angular/core";
+import { CounterService } from "../../services/counter.service";
+import { Observable } from "rxjs";
 
 @Component({
-  selector: 'app-counter-component',
-  templateUrl: './counter.component.html'
+  selector: "app-counter-component",
+  templateUrl: "./counter.component.html",
 })
 export class CounterComponent {
-  public currentCount = 0;
+  count$: Observable<number>;
+  constructor(private counter: CounterService) {
+    this.count$ = this.counter.value$;
+  }
 
   public incrementCounter() {
-    this.currentCount++;
+    this.counter.increment();
   }
 }

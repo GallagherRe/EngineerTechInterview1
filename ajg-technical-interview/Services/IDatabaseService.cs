@@ -14,3 +14,9 @@ namespace ajg_technical_interview.Services
         Task<SanctionedEntity> CreateSanctionedEntityAsync(SanctionedEntity sanctionedEntity);
     }
 }
+
+// public interface IDatabaseService
+// {
+//     Task<IEnumerable<SanctionedEntity>> GetSanctionedEntitiesAsync();
+//     Task<SanctionedEntity> AddSanctionedEntityAsync(SanctionedEntity entity);  // Add this line
+// }
